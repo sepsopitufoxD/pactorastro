@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f4ef">
+  <meta name="description" content="Compare agreed work with a new request, estimate the impact, and draft a clear change note. Everything stays in your browser.">
+  <title>PactoRastro — Scope changes, in writing</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3f4ef;
+      --white: #fff;
+      --ink: #162521;
+      --muted: #556761;
+      --line: #d6ded7;
+      --green: #0e6552;
+      --green-dark: #094c3e;
+      --mint: #e0efe7;
+      --amber: #905b08;
+      --amber-bg: #fff2d4;
+      --red: #984c37;
+      --shadow: 0 18px 52px rgba(22, 37, 33, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; color: var(--ink); background: var(--paper); font-size: 16px; line-height: 1.55; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .wrap { width: min(1140px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 22px 0; border-bottom: 1px solid rgba(22,37,33,.1); }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .nav-tools { display:flex; align-items:center; gap:10px; }
+    .language-button { min-height:38px; padding:7px 12px; }
+    .brand { display:flex; align-items:center; gap:11px; text-decoration:none; font-weight:760; letter-spacing:-.035em; font-size:1.14rem; }
+    .brand-mark { display:grid; place-items:center; width:34px; height:34px; border:2px solid var(--green); border-radius:11px; color:var(--green); font-size:1rem; font-weight:800; }
+    .privacy-pill { display:flex; align-items:center; gap:8px; padding:7px 12px; border:1px solid #c9d9d0; border-radius:999px; color:#31584c; background:#e9f1eb; font-size:.86rem; font-weight:650; }
+    .privacy-pill::before { content:""; width:8px; height:8px; border-radius:50%; background:#36876c; }
+    main { padding:44px 0 64px; }
+    .hero { max-width:760px; margin-bottom:30px; }
+    .eyebrow { margin:0 0 10px; color:var(--green); text-transform:uppercase; letter-spacing:.12em; font-size:.78rem; font-weight:760; }
+    h1 { margin:0; max-width:780px; font-size:clamp(2.15rem, 5vw, 3.55rem); line-height:1.04; letter-spacing:-.06em; }
+    .hero-copy { max-width:680px; margin:18px 0 0; color:var(--muted); font-size:1.12rem; }
+    .toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:0 0 18px; }
+    .button { min-height:44px; border:1px solid transparent; border-radius:12px; padding:10px 16px; font-weight:690; transition:transform .14s ease, background .14s ease, border-color .14s ease; }
+    .button:hover { transform:translateY(-1px); }
+    .button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline:3px solid #81b8a4; outline-offset:2px; }
+    .button-primary { color:white; background:var(--green); }
+    .button-primary:hover { background:var(--green-dark); }
+    .button-secondary { color:var(--ink); background:white; border-color:var(--line); }
+    .button-secondary:hover { border-color:#9eb8aa; background:#fbfdfb; }
+    .button-quiet { color:#425b51; background:transparent; border-color:transparent; }
+    .button:disabled { opacity:.55; cursor:not-allowed; transform:none; }
+    .grid { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr); gap:20px; align-items:start; }
+    .panel { border:1px solid var(--line); border-radius:20px; background:var(--white); box-shadow:var(--shadow); }
+    .work-panel { padding:22px; }
+    .fields { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .field label, .field-title { display:block; margin:0 0 7px; font-weight:710; letter-spacing:-.01em; }
+    .field-hint { min-height:42px; margin:0 0 10px; color:var(--muted); font-size:.9rem; }
+    textarea { display:block; width:100%; min-height:232px; resize:vertical; padding:14px; border:1px solid #cbd6ce; border-radius:13px; color:var(--ink); background:#fcfdfb; line-height:1.55; }
+    textarea::placeholder, input::placeholder { color:#77837e; opacity:1; }
+    .field-meta { display:flex; justify-content:space-between; gap:12px; margin-top:6px; color:var(--muted); font-size:.82rem; }
+    .estimate { margin-top:20px; padding:17px; border:1px solid var(--line); border-radius:15px; background:#f8faf7; }
+    .estimate-head { margin:0; font-weight:740; }
+    .estimate-copy { margin:3px 0 13px; color:var(--muted); font-size:.91rem; }
+    .project-field { margin:0 0 13px; max-width:460px; }
+    .project-field label { display:block; margin-bottom:5px; color:#42564d; font-size:.86rem; font-weight:640; }
+    .estimate-row { display:grid; grid-template-columns:1fr 1fr 128px; gap:10px; }
+    .estimate-row label { display:block; margin-bottom:5px; color:#42564d; font-size:.86rem; font-weight:640; }
+    input, select { width:100%; min-height:43px; padding:9px 11px; border:1px solid #cbd6ce; border-radius:10px; color:var(--ink); background:white; }
+    .client-field { margin-top:12px; max-width:380px; }
+    .client-field label { display:block; margin-bottom:5px; color:#42564d; font-size:.86rem; font-weight:640; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px; }
+    .results { padding:22px; position:sticky; top:18px; }
+    .result-header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+    h2 { margin:0; font-size:1.22rem; line-height:1.25; letter-spacing:-.03em; }
+    .status { display:inline-flex; align-items:center; min-height:26px; padding:3px 9px; border-radius:999px; background:#edf1ed; color:#53635b; font-size:.75rem; font-weight:740; white-space:nowrap; }
+    .status.ready { background:var(--mint); color:#185841; }
+    .status.review { background:var(--amber-bg); color:#805207; }
+    .summary-counts { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin:19px 0; }
+    .count-box { min-height:88px; padding:13px; border:1px solid var(--line); border-radius:13px; background:#fbfcfa; }
+    .count-number { display:block; font-size:1.62rem; line-height:1.1; font-weight:780; letter-spacing:-.05em; }
+    .count-label { display:block; margin-top:5px; color:var(--muted); font-size:.84rem; }
+    .result-label { margin:17px 0 6px; font-size:.88rem; font-weight:740; }
+    .result-list { display:grid; gap:7px; max-height:180px; overflow:auto; margin:0; padding:0; list-style:none; }
+    .result-list li { padding:9px 11px; border-radius:10px; font-size:.9rem; overflow-wrap:anywhere; }
+    .result-list.added li { background:#fff5df; color:#563d17; border-left:3px solid #cb8c23; }
+    .result-list.matched li { background:#eaf4ed; color:#264b39; border-left:3px solid #4d8b67; }
+    .result-list.review-items li { background:#eef2fa; color:#34465f; border-left:3px solid #6c84af; }
+    .empty-list { padding:11px; border:1px dashed var(--line); border-radius:10px; color:var(--muted); font-size:.88rem; }
+    .warning { display:flex; gap:10px; margin:17px 0 0; padding:12px; border-radius:12px; background:#f3f4ef; color:#485951; font-size:.87rem; }
+    .warning strong { color:var(--ink); }
+    .note-card { margin-top:20px; padding:18px; border-radius:15px; color:white; background:#19382f; }
+    .note-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .note-top h3 { margin:0; font-size:1rem; }
+    .note-chip { color:#bde2d0; font-size:.77rem; font-weight:680; }
+    .note-text { max-height:250px; overflow:auto; margin:13px 0 0; color:#e5f0e9; white-space:pre-wrap; font-size:.91rem; }
+    .copy-row { margin-top:13px; }
+    .copy-row .button { width:100%; color:#17362d; background:#d9eee2; }
+    .footnote { margin:11px 2px 0; color:var(--muted); font-size:.8rem; text-align:center; }
+    .bottom { margin-top:22px; padding:18px 20px; border:1px solid var(--line); border-radius:16px; background:#ebeee8; color:#42564d; font-size:.9rem; }
+    .bottom strong { color:var(--ink); }
+    .site-footer { display:flex; justify-content:space-between; gap:16px; padding-top:18px; margin-top:42px; border-top:1px solid rgba(22,37,33,.12); color:var(--muted); font-size:.84rem; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    #printView { display:none; }
+    @media print {
+      @page { margin:18mm; size:letter; }
+      body { min-width:0; color:#17231f; background:#fff; font-size:11pt; }
+      body > *:not(#printView) { display:none !important; }
+      #printView { display:block; }
+      #printView h1 { margin:0 0 8pt; font-size:24pt; letter-spacing:-.03em; }
+      #printView h2 { margin:16pt 0 5pt; font-size:13pt; }
+      #printView p { margin:5pt 0; }
+      #printView .print-brand { color:#0e6552; font-weight:700; }
+      #printView .print-meta { color:#556761; font-size:9.5pt; }
+      #printView ul { margin:5pt 0; padding-left:18pt; }
+      #printView li { margin:3pt 0; overflow-wrap:anywhere; }
+      #printView .print-note { padding:12pt; border:1px solid #d6ded7; border-radius:8pt; white-space:pre-wrap; }
+      #printView .print-disclaimer { margin-top:18pt; padding-top:8pt; border-top:1px solid #d6ded7; color:#556761; font-size:9pt; }
+    }
+    @media (max-width:850px) { .grid { grid-template-columns:1fr; } .results { position:static; } }
+    @media (max-width:620px) {
+      .wrap { width:min(100% - 24px, 560px); }
+      header { padding:15px 0; }
+      main { padding:31px 0 42px; }
+      .hero-copy { font-size:1rem; }
+      .fields { grid-template-columns:1fr; }
+      .field-hint { min-height:0; }
+      textarea { min-height:170px; }
+      .work-panel, .results { padding:16px; border-radius:16px; }
+      .estimate-row { grid-template-columns:1fr 1fr; }
+      .estimate-row .currency { grid-column:1 / -1; }
+      .privacy-pill { font-size:.76rem; padding:6px 9px; }
+      .nav-tools { gap:7px; }
+      .site-footer { flex-direction:column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="PactoRastro, inicio"><span class="brand-mark" aria-hidden="true">PR</span><span>PactoRastro</span></a>
+      <div class="nav-tools"><button id="languageButton" class="button button-secondary language-button" type="button" aria-label="Switch language to Spanish">Español</button><div class="privacy-pill">Privado en tu navegador</div></div>
+    </div>
+  </header>
+  <main id="inicio" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">Un registro claro para el trabajo freelance</p>
+      <h1 id="title">El cambio llegó.<br>Que el alcance no desaparezca.</h1>
+      <p class="hero-copy">Compara lo que se acordó con la nueva solicitud. PactoRastro marca posibles extras y te ayuda a pedir aprobación antes de empezar.</p>
+    </section>
+
+    <div class="toolbar">
+      <button id="demoButton" class="button button-secondary" type="button">Cargar ejemplo</button>
+      <button id="clearButton" class="button button-quiet" type="button">Limpiar</button>
+    </div>
+
+    <section class="grid" aria-label="Comparar un cambio de alcance">
+      <div class="panel work-panel">
+        <div class="fields">
+          <div class="field">
+            <label for="baseScope">1. Alcance acordado</label>
+            <p class="field-hint">Pega la lista original, con un entregable por línea.</p>
+            <textarea id="baseScope" placeholder="Diseño de una página de inicio\nFormulario de contacto\nDos rondas de revisión" spellcheck="true"></textarea>
+            <div class="field-meta"><span>Una línea por entregable</span><span id="baseCount">0 líneas</span></div>
+          </div>
+          <div class="field">
+            <label for="newRequest">2. Nueva solicitud</label>
+            <p class="field-hint">Escribe cada pedido por separado. Las coincidencias normalizadas aparecen a la derecha.</p>
+            <textarea id="newRequest" placeholder="Agregar versión en inglés\nConectar pagos en línea\nCambiar el formulario de contacto" spellcheck="true"></textarea>
+            <div class="field-meta"><span>Señalaremos posibles cambios</span><span id="requestCount">0 líneas</span></div>
+          </div>
+        </div>
+
+        <div class="estimate">
+          <p class="estimate-head">¿Quieres añadir una estimación?</p>
+          <p class="estimate-copy">Opcional. PactoRastro no inventa horas ni tarifas.</p>
+          <div class="project-field"><label for="projectName">Nombre del proyecto (opcional)</label><input id="projectName" type="text" maxlength="100" placeholder="p. ej., Sitio web de Cafetería Sol"></div>
+          <div class="estimate-row">
+            <div><label for="hours">Horas adicionales</label><input id="hours" type="number" min="0" step="0.25" inputmode="decimal" placeholder="p. ej., 3"></div>
+            <div><label for="rate">Tarifa por hora</label><input id="rate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="p. ej., 25"></div>
+            <div class="currency"><label for="currency">Moneda</label><select id="currency"><option value="USD">USD</option><option value="COP">COP</option><option value="EUR">EUR</option><option value="MXN">MXN</option><option value="ARS">ARS</option></select></div>
+          </div>
+          <div class="client-field"><label for="clientName">Nombre para el saludo (opcional)</label><input id="clientName" type="text" maxlength="80" placeholder="p. ej., Laura"></div>
+        </div>
+
+        <div class="actions">
+          <button id="analyzeButton" class="button button-primary" type="button">Comparar solicitudes</button>
+          <button id="printButton" class="button button-secondary" type="button" disabled>Imprimir o guardar PDF</button>
+          <span id="actionStatus" class="sr-only" aria-live="polite"></span>
+        </div>
+        <p id="printHint" class="field-hint">La copia se genera en el diálogo de impresión; tú decides si la guardas o la imprimes.</p>
+      </div>
+
+      <aside class="panel results" aria-labelledby="resultTitle">
+        <div class="result-header">
+          <div><p class="eyebrow" style="margin-bottom:5px">Tu resumen</p><h2 id="resultTitle">Posibles cambios</h2></div>
+          <span id="resultStatus" class="status">Pendiente</span>
+        </div>
+        <div class="summary-counts" aria-live="polite">
+          <div class="count-box"><span id="addedCount" class="count-number">0</span><span class="count-label">por revisar como extra</span></div>
+          <div class="count-box"><span id="matchedCount" class="count-number">0</span><span class="count-label">coinciden al normalizar</span></div>
+          <div class="count-box"><span id="reviewCount" class="count-number">0</span><span class="count-label">posibles ajustes</span></div>
+        </div>
+        <p class="result-label">Posibles cambios o ampliaciones</p>
+        <ul id="addedList" class="result-list added"></ul>
+        <p class="result-label">Solicitudes parecidas a un entregable acordado</p>
+        <ul id="reviewList" class="result-list review-items"></ul>
+        <p class="result-label">Coincidencias con el acuerdo</p>
+        <ul id="matchedList" class="result-list matched"></ul>
+        <div class="warning"><span aria-hidden="true">i</span><span><strong>Revisa el contexto.</strong> Comparamos texto normalizado y parecido entre palabras. No entendemos sinónimos ni significado; una coincidencia no prueba que algo esté incluido o sea extra.</span></div>
+
+        <div class="note-card">
+          <div class="note-top"><h3>Borrador para conversar</h3><span class="note-chip">editable al copiar</span></div>
+          <p id="changeNote" class="note-text">Completa las dos listas y compara para preparar una nota de cambio.</p>
+          <div class="copy-row"><button id="copyButton" class="button" type="button">Copiar nota de cambio</button></div>
+        </div>
+        <p class="footnote">Esto es una ayuda de comunicación, no un contrato ni asesoría legal.</p>
+      </aside>
+    </section>
+
+    <div class="bottom"><strong>Privacidad por diseño:</strong> el texto se compara en esta pestaña; la app no lo envía a una API ni lo guarda. El alojamiento recibe datos técnicos normales para servir la página. No integramos analítica ni anuncios. Evita pegar claves o datos bancarios. Al cerrar o actualizar, se borra el texto de esta página.</div>
+    <footer class="site-footer"><span>PactoRastro · Hecho para acuerdos de trabajo más claros.</span><span>Sin cuentas. Sin analítica de terceros. Sin promesas legales.</span></footer>
+  </main>
+  <section id="printView" aria-label="Resumen imprimible del cambio">
+    <p class="print-brand">PactoRastro · Registro de alcance</p>
+    <h1 id="printTitle">Resumen de cambio</h1>
+    <p id="printDate" class="print-meta"></p>
+    <p id="printProject" class="print-meta"></p>
+    <h2>Alcance acordado</h2><ul id="printBaseline"></ul>
+    <h2>Nueva solicitud</h2><ul id="printRequests"></ul>
+    <h2>Coincidencias encontradas</h2><ul id="printMatches"></ul>
+    <h2>Solicitudes que podrían ser ajustes</h2><ul id="printReviews"></ul>
+    <h2>Posibles cambios por revisar</h2><ul id="printAdded"></ul>
+    <h2>Estimación añadida por la persona</h2><p id="printEstimate"></p>
+    <h2>Borrador para conversar</h2><p id="printNote" class="print-note"></p>
+    <p class="print-disclaimer">Este resumen registra una comparación de texto, no prueba aceptación ni modifica un contrato. Revisa el contexto y acuerda cualquier cambio con la otra parte.</p>
+  </section>
+  <script>
+    (() => {
+      const base = document.getElementById('baseScope');
+      const request = document.getElementById('newRequest');
+      const hours = document.getElementById('hours');
+      const rate = document.getElementById('rate');
+      const currency = document.getElementById('currency');
+      const clientName = document.getElementById('clientName');
+      const projectName = document.getElementById('projectName');
+      const printButton = document.getElementById('printButton');
+      const addedList = document.getElementById('addedList');
+      const matchedList = document.getElementById('matchedList');
+      const reviewList = document.getElementById('reviewList');
+      const ignoredWords = new Set(['a','al','de','del','el','la','las','los','en','con','por','para','un','una','unos','unas','y','o','que','se','su','sus','the','a','an','and','or','of','to','in','on','for','with']);
+      let hasCompared = false;
+      let language = 'en';
+      const copy = {
+        en: {
+          line: 'line', lines: 'lines', hour: 'hour', hours: 'hours',
+          estimated: 'estimated', hello: 'Hello', possibleNew: 'Possible new items to review:',
+          similar: 'Requests similar to agreed deliverables (may be adjustments; review manually):',
+          sharedWords: 'Shared words:', noChanges: 'This comparison found no new or similar lines. If the expected work changed, review the context and put the adjustment in writing.',
+          estimateLine: 'Additional estimate I propose:',
+          noteBody: 'To protect the scope we agreed on, I reviewed this new request.',
+          askApproval: 'Could we confirm the time, cost, and date together before I start these changes? Once you approve, I will update the scope in writing.',
+          thanks: 'Thanks.', noItems: 'No items recorded.', noEstimate: 'No estimate added.', generated: 'Generated on', project: 'Project',
+          noExtrasPrint: 'No possible extras detected. Check whether the content of an existing line changed.',
+          noSimilarPrint: 'No requests similar to agreed scope lines were detected.', noMatches: 'No normalized matches yet.',
+          pending: 'Ready to compare', suggested: 'Review suggested', confirm: 'Confirm possible adjustments', clean: 'No extras detected',
+          startCompare: 'Compare the lists to see possible changes.', startReview: 'Compare the lists to review similar requests.', startMatches: 'Compare the lists to see matches.',
+          startNote: 'Fill in both lists and compare them to draft a change note.',
+          compared: 'Comparison updated', cleaned: 'Form cleared', copied: 'Note copied', copyManual: 'Select and copy the note',
+          copiedStatus: 'Note copied to clipboard', manualStatus: 'Select the note to copy it manually',
+          buttonCopy: 'Copy change note', buttonSpanish: 'Español', switchSpanish: 'Switch language to Spanish',
+          disclaimer: 'This summary records a text comparison. It does not prove acceptance or change a contract. Review the context and agree on any change with the other party.',
+          currencyLocale: 'en-US', dateLocale: 'en-US',
+          demoBase: 'Five-page website design\nComplete Spanish version\nEmail contact form\nTwo rounds of revisions',
+          demoRequest: 'Add a complete English version\nConnect online payments\nChange the contact form',
+          demoClient: 'Laura'
+        },
+        es: {
+          line: 'línea', lines: 'líneas', hour: 'hora', hours: 'horas',
+          estimated: 'estimados', hello: 'Hola', possibleNew: 'Posibles puntos nuevos por revisar:',
+          similar: 'Solicitudes parecidas a entregables ya acordados (podrían ser ajustes; revisar manualmente):',
+          sharedWords: 'Palabras en común:', noChanges: 'No detecté líneas nuevas ni parecidas con esta comparación. Si cambió el trabajo esperado, revisemos el contexto y dejemos el ajuste por escrito.',
+          estimateLine: 'Estimación adicional que propongo:',
+          noteBody: 'Para cuidar el alcance que acordamos, revisé esta nueva solicitud.',
+          askApproval: '¿Te parece si confirmamos juntos el tiempo, el valor y la fecha antes de que empiece con estos cambios? Con tu aprobación, dejo el alcance actualizado por escrito.',
+          thanks: 'Gracias.', noItems: 'No se registraron elementos.', noEstimate: 'No se añadió una estimación.', generated: 'Generado el', project: 'Proyecto',
+          noExtrasPrint: 'No se detectaron posibles extras. Revisa si cambió el contenido de alguna línea.',
+          noSimilarPrint: 'No se detectaron solicitudes parecidas a líneas del alcance.', noMatches: 'Aún no hay coincidencias normalizadas.',
+          pending: 'Pendiente', suggested: 'Revisión sugerida', confirm: 'Ajustes por confirmar', clean: 'Sin extras detectados',
+          startCompare: 'Compara las listas para ver posibles cambios.', startReview: 'Compara las listas para revisar solicitudes parecidas.', startMatches: 'Compara las listas para ver coincidencias.',
+          startNote: 'Completa las dos listas y compara para preparar una nota de cambio.',
+          compared: 'Comparación actualizada', cleaned: 'Formulario limpio', copied: 'Nota copiada', copyManual: 'Selecciona y copia la nota',
+          copiedStatus: 'Nota copiada al portapapeles', manualStatus: 'Selecciona la nota para copiarla manualmente',
+          buttonCopy: 'Copiar nota de cambio', buttonSpanish: 'English', switchSpanish: 'Cambiar idioma a inglés',
+          disclaimer: 'Este resumen registra una comparación de texto, no prueba aceptación ni modifica un contrato. Revisa el contexto y acuerda cualquier cambio con la otra parte.',
+          currencyLocale: 'es-CO', dateLocale: 'es-CO',
+          demoBase: 'Diseño de sitio web de cinco páginas\nVersión completa en español\nFormulario de contacto por correo\nDos rondas de revisión',
+          demoRequest: 'Agregar una versión completa en inglés\nConectar pagos en línea\nCambiar el formulario de contacto',
+          demoClient: 'Laura'
+        }
+      };
+      const printHeadings = ['Agreed scope', 'New request', 'Matches found', 'Requests that may be adjustments', 'Potential changes to review', 'Estimate entered by the user', 'Conversation draft'];
+      const staticEnglish = [
+        [document.querySelector('.privacy-pill'), 'Private in your browser'],
+        [document.querySelector('.hero .eyebrow'), 'A clear record for freelance work'],
+        [document.getElementById('title'), 'The request changed.<br>Keep the scope in view.'],
+        [document.querySelector('.hero-copy'), 'Compare the agreed work with a new request. PactoRastro flags possible extras and helps you ask for approval before work begins.'],
+        [document.getElementById('demoButton'), 'Load example'], [document.getElementById('clearButton'), 'Clear'],
+        [document.querySelector('label[for="baseScope"]'), '1. Agreed scope'],
+        [document.querySelector('.field:nth-child(1) .field-hint'), 'Paste the original list, with one deliverable per line.'],
+        [document.querySelector('.field:nth-child(1) .field-meta span:first-child'), 'One deliverable per line'],
+        [document.querySelector('label[for="newRequest"]'), '2. New request'],
+        [document.querySelector('.field:nth-child(2) .field-hint'), 'Enter each request separately. Normalized matches appear on the right.'],
+        [document.querySelector('.field:nth-child(2) .field-meta span:first-child'), 'Possible changes will be flagged'],
+        [document.querySelector('.estimate-head'), 'Want to add an estimate?'],
+        [document.querySelector('.estimate-copy'), 'Optional. PactoRastro does not invent hours or rates.'],
+        [document.querySelector('label[for="projectName"]'), 'Project name (optional)'],
+        [document.querySelector('label[for="hours"]'), 'Additional hours'],
+        [document.querySelector('label[for="rate"]'), 'Hourly rate'],
+        [document.querySelector('label[for="currency"]'), 'Currency'],
+        [document.querySelector('label[for="clientName"]'), 'Name for the greeting (optional)'],
+        [document.getElementById('analyzeButton'), 'Compare requests'],
+        [document.getElementById('printButton'), 'Print or save PDF'],
+        [document.getElementById('printHint'), 'A print dialog will open. You decide whether to print or save a copy.'],
+        [document.querySelector('.results .result-header .eyebrow'), 'Your summary'],
+        [document.getElementById('resultTitle'), 'Possible changes'],
+        [document.querySelectorAll('.count-label')[0], 'review as possible extra'],
+        [document.querySelectorAll('.count-label')[1], 'match after normalization'],
+        [document.querySelectorAll('.count-label')[2], 'possible adjustments'],
+        [document.querySelectorAll('.result-label')[0], 'Possible changes or additions'],
+        [document.querySelectorAll('.result-label')[1], 'Requests similar to an agreed deliverable'],
+        [document.querySelectorAll('.result-label')[2], 'Matches with the agreement'],
+        [document.querySelector('.warning'), '<span aria-hidden="true">i</span><span><strong>Review the context.</strong> We compare normalized text and word overlap. We do not understand synonyms or meaning; a match does not prove that something is included or extra.</span>'],
+        [document.querySelector('.note-top h3'), 'Conversation draft'],
+        [document.querySelector('.note-chip'), 'editable when copied'],
+        [document.getElementById('copyButton'), 'Copy change note'],
+        [document.querySelector('.footnote'), 'This is a communication aid, not a contract or legal advice.'],
+        [document.querySelector('.bottom'), '<strong>Privacy by design:</strong> text is compared in this tab; the app does not send it to an API or save it. The host receives ordinary technical data needed to serve the page. No analytics or ads. Avoid pasting passwords or banking details. Text on this page is cleared when you close or refresh it.'],
+        [document.querySelectorAll('.site-footer span')[0], 'PactoRastro · Built for clearer work agreements.'],
+        [document.querySelectorAll('.site-footer span')[1], 'No accounts. No third-party analytics. No legal promises.'],
+        [document.querySelector('#printView .print-brand'), 'PactoRastro · Scope record'],
+        [document.getElementById('printTitle'), 'Change summary'],
+        ...Array.from(document.querySelectorAll('#printView h2')).map((el, index) => [el, printHeadings[index]]),
+        [document.querySelector('.print-disclaimer'), copy.en.disclaimer]
+      ].filter(([el]) => el);
+      const savedSpanish = staticEnglish.map(([el]) => el.innerHTML);
+      const staticAttributes = [
+        [document.querySelector('.brand'), 'aria-label', 'PactoRastro, home'],
+        [document.querySelector('.grid'), 'aria-label', 'Compare a scope change'],
+        [document.getElementById('printView'), 'aria-label', 'Printable change summary'],
+        [document.getElementById('baseScope'), 'placeholder', 'Website home page design\nContact form\nTwo rounds of revisions'],
+        [document.getElementById('newRequest'), 'placeholder', 'Add an English version\nConnect online payments\nChange the contact form'],
+        [projectName, 'placeholder', 'e.g., Sol Café website'], [hours, 'placeholder', 'e.g., 3'],
+        [rate, 'placeholder', 'e.g., 25'], [clientName, 'placeholder', 'e.g., Laura']
+      ];
+      const savedSpanishAttributes = staticAttributes.map(([el, name]) => el.getAttribute(name));
+
+      function setLanguage(next) {
+        language = next === 'es' ? 'es' : 'en';
+        const t = copy[language];
+        document.documentElement.lang = language;
+        document.title = language === 'en' ? 'PactoRastro — Scope changes, in writing' : 'PactoRastro — Cambios de alcance, por escrito';
+        document.querySelector('meta[name="description"]').content = language === 'en'
+          ? 'Compare agreed work with a new request, estimate the impact, and draft a clear change note. Everything stays in your browser.'
+          : 'Compara el alcance acordado con una nueva solicitud y redacta una nota de cambio clara. Todo queda en tu navegador.';
+        staticEnglish.forEach(([el, english], index) => { el.innerHTML = language === 'en' ? english : savedSpanish[index]; });
+        staticAttributes.forEach(([el, name, english], index) => { el.setAttribute(name, language === 'en' ? english : (savedSpanishAttributes[index] || '')); });
+        const languageButton = document.getElementById('languageButton');
+        languageButton.textContent = t.buttonSpanish;
+        languageButton.setAttribute('aria-label', t.switchSpanish);
+        document.getElementById('resultStatus').textContent = t.pending;
+        document.getElementById('changeNote').textContent = t.startNote;
+        document.getElementById('copyButton').textContent = t.buttonCopy;
+        document.getElementById('actionStatus').textContent = '';
+        updateCounts();
+        if (hasCompared) {
+          compare();
+        } else {
+          renderList(addedList, [], t.startCompare);
+          renderList(reviewList, [], t.startReview);
+          renderList(matchedList, [], t.startMatches);
+        }
+      }
+
+      function lines(value) {
+        return value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      }
+      function key(line) {
+        return line.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('es').replace(/[^\p{Letter}\p{Number}]+/gu, ' ').trim();
+      }
+      function wordSimilarity(left, right) {
+        const leftWords = new Set(key(left).split(' ').filter(word => word.length > 2 && !ignoredWords.has(word)));
+        const rightWords = new Set(key(right).split(' ').filter(word => word.length > 2 && !ignoredWords.has(word)));
+        const sharedWords = [...leftWords].filter(word => rightWords.has(word));
+        const shared = sharedWords.length;
+        const union = leftWords.size + rightWords.size - shared;
+        return { shared, sharedWords, ratio: union ? shared / union : 0 };
+      }
+      function classify() {
+        const baseline = lines(base.value);
+        const requests = lines(request.value);
+        const available = baseline.map(item => ({ item, normalized: key(item), used: false }));
+        const added = [];
+        const matched = [];
+        const reviews = [];
+        requests.forEach(item => {
+          const k = key(item);
+          const exact = available.find(entry => !entry.used && entry.normalized === k);
+          if (exact) {
+            exact.used = true;
+            matched.push(item);
+            return;
+          }
+          let candidate = null;
+          available.forEach(entry => {
+            if (entry.used) return;
+            const similarity = wordSimilarity(item, entry.item);
+            if (similarity.shared >= 2 && similarity.ratio >= .45 && (!candidate || similarity.ratio > candidate.similarity.ratio)) {
+              candidate = { entry, similarity };
+            }
+          });
+          if (candidate) {
+            candidate.entry.used = true;
+            reviews.push({ request: item, baseline: candidate.entry.item, sharedWords: candidate.similarity.sharedWords, ratio: candidate.similarity.ratio });
+          } else added.push(item);
+        });
+        return { baseline, requests, added, matched, reviews };
+      }
+      function formatMoney(amount, curr) {
+        try { return new Intl.NumberFormat(copy[language].currencyLocale, { style: 'currency', currency: curr, maximumFractionDigits: curr === 'COP' ? 0 : 2 }).format(amount); }
+        catch { return `${curr} ${amount.toFixed(2)}`; }
+      }
+      function estimateText() {
+        const h = Number(hours.value);
+        const r = Number(rate.value);
+        if (!hours.value || !rate.value || !Number.isFinite(h) || !Number.isFinite(r) || h <= 0 || r <= 0) return '';
+        const t = copy[language];
+        return `${h} ${h === 1 ? t.hour : t.hours} · ${formatMoney(r, currency.value)}/${t.hour} = ${formatMoney(h * r, currency.value)} ${t.estimated}`;
+      }
+      function noteText(result) {
+        const t = copy[language];
+        const greeting = clientName.value.trim() ? `${t.hello}, ${clientName.value.trim()}:` : `${t.hello}:`;
+        const estimate = estimateText();
+        const sections = [];
+        if (result.added.length) sections.push(`${t.possibleNew}\n${result.added.map(item => `• ${item}`).join('\n')}`);
+        if (result.reviews.length) sections.push(`${t.similar}\n${result.reviews.map(item => `• ${item.request} ↔ ${item.baseline}\n  ${t.sharedWords} ${item.sharedWords.join(', ')}`).join('\n')}`);
+        if (!sections.length) sections.push(t.noChanges);
+        const estimateLine = estimate ? `\n${t.estimateLine} ${estimate}.` : '';
+        return `${greeting}\n\n${t.noteBody}\n\n${sections.join('\n\n')}${estimateLine}\n\n${t.askApproval}\n\n${t.thanks}`;
+      }
+      function renderList(element, values, emptyText) {
+        element.replaceChildren();
+        if (!values.length) {
+          const li = document.createElement('li');
+          li.className = 'empty-list';
+          li.textContent = emptyText;
+          element.append(li);
+          return;
+        }
+        values.forEach(value => {
+          const li = document.createElement('li');
+          li.textContent = value;
+          element.append(li);
+        });
+      }
+      function renderPrintList(element, values) {
+        element.replaceChildren();
+        const items = values.length ? values : [copy[language].noItems];
+        items.forEach(value => {
+          const li = document.createElement('li');
+          li.textContent = value;
+          element.append(li);
+        });
+      }
+      function updatePrintView(result) {
+        const t = copy[language];
+        const now = new Intl.DateTimeFormat(t.dateLocale, { dateStyle: 'long' }).format(new Date());
+        const name = projectName.value.trim();
+        document.getElementById('printTitle').textContent = name || (language === 'en' ? 'Change summary' : 'Resumen de cambio');
+        document.getElementById('printDate').textContent = `${t.generated} ${now}`;
+        document.getElementById('printProject').textContent = name ? `${t.project}: ${name}` : '';
+        renderPrintList(document.getElementById('printBaseline'), result.baseline);
+        renderPrintList(document.getElementById('printRequests'), result.requests);
+        renderPrintList(document.getElementById('printMatches'), result.matched);
+        renderPrintList(document.getElementById('printReviews'), result.reviews.map(item => `${item.request} ↔ ${item.baseline} · ${t.sharedWords.toLocaleLowerCase(language)} ${item.sharedWords.join(', ')}`));
+        renderPrintList(document.getElementById('printAdded'), result.added);
+        document.getElementById('printEstimate').textContent = estimateText() || t.noEstimate;
+        document.getElementById('printNote').textContent = noteText(result);
+      }
+      function updateCounts() {
+        const t = copy[language];
+        const baseLines = lines(base.value).length;
+        const requestLines = lines(request.value).length;
+        document.getElementById('baseCount').textContent = `${baseLines} ${baseLines === 1 ? t.line : t.lines}`;
+        document.getElementById('requestCount').textContent = `${requestLines} ${requestLines === 1 ? t.line : t.lines}`;
+      }
+      function compare() {
+        const t = copy[language];
+        const result = classify();
+        hasCompared = true;
+        document.getElementById('addedCount').textContent = result.added.length;
+        document.getElementById('matchedCount').textContent = result.matched.length;
+        document.getElementById('reviewCount').textContent = result.reviews.length;
+        document.getElementById('resultStatus').textContent = result.added.length ? t.suggested : result.reviews.length ? t.confirm : t.clean;
+        document.getElementById('resultStatus').className = `status ${result.added.length || result.reviews.length ? 'review' : 'ready'}`;
+        renderList(addedList, result.added, t.noExtrasPrint);
+        renderList(reviewList, result.reviews.map(item => `${item.request} ↔ ${item.baseline} · ${t.sharedWords.toLocaleLowerCase(language)} ${item.sharedWords.join(', ')} · ${language === 'en' ? 'review manually' : 'revisar manualmente'}`), t.noSimilarPrint);
+        renderList(matchedList, result.matched, t.noMatches);
+        document.getElementById('changeNote').textContent = noteText(result);
+        updatePrintView(result);
+        printButton.disabled = false;
+        document.getElementById('actionStatus').textContent = t.compared;
+      }
+      function reset() {
+        const t = copy[language];
+        base.value = '';
+        request.value = '';
+        hours.value = '';
+        rate.value = '';
+        clientName.value = '';
+        projectName.value = '';
+        currency.value = 'USD';
+        hasCompared = false;
+        printButton.disabled = true;
+        document.getElementById('addedCount').textContent = '0';
+        document.getElementById('matchedCount').textContent = '0';
+        document.getElementById('reviewCount').textContent = '0';
+        document.getElementById('resultStatus').textContent = t.pending;
+        document.getElementById('resultStatus').className = 'status';
+        renderList(addedList, [], t.startCompare);
+        renderList(reviewList, [], t.startReview);
+        renderList(matchedList, [], t.startMatches);
+        document.getElementById('changeNote').textContent = t.startNote;
+        document.getElementById('copyButton').textContent = t.buttonCopy;
+        document.getElementById('actionStatus').textContent = t.cleaned;
+        updateCounts();
+      }
+      document.getElementById('analyzeButton').addEventListener('click', compare);
+      printButton.addEventListener('click', () => {
+        if (!hasCompared) return;
+        window.print();
+      });
+      document.getElementById('clearButton').addEventListener('click', reset);
+      document.getElementById('languageButton').addEventListener('click', () => setLanguage(language === 'en' ? 'es' : 'en'));
+      document.getElementById('demoButton').addEventListener('click', () => {
+        base.value = copy[language].demoBase;
+        request.value = copy[language].demoRequest;
+        hours.value = '4';
+        rate.value = '25';
+        currency.value = 'USD';
+        clientName.value = copy[language].demoClient;
+        updateCounts();
+        compare();
+      });
+      document.getElementById('copyButton').addEventListener('click', async () => {
+        if (!hasCompared) compare();
+        const text = document.getElementById('changeNote').textContent;
+        const button = document.getElementById('copyButton');
+        try {
+          await navigator.clipboard.writeText(text);
+          button.textContent = copy[language].copied;
+          document.getElementById('actionStatus').textContent = copy[language].copiedStatus;
+        } catch {
+          button.textContent = copy[language].copyManual;
+          const range = document.createRange();
+          range.selectNodeContents(document.getElementById('changeNote'));
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          document.getElementById('actionStatus').textContent = copy[language].manualStatus;
+        }
+        window.setTimeout(() => { button.textContent = copy[language].buttonCopy; }, 2200);
+      });
+      [base, request, hours, rate, currency, clientName, projectName].forEach(el => el.addEventListener('input', () => {
+        updateCounts();
+        if (hasCompared) compare();
+      }));
+      [currency].forEach(el => el.addEventListener('change', () => { if (hasCompared) compare(); }));
+      setLanguage('en');
+      renderList(addedList, [], copy[language].startCompare);
+      renderList(reviewList, [], copy[language].startReview);
+      renderList(matchedList, [], copy[language].startMatches);
+      updateCounts();
+    })();
+  </script>
+</body>
+</html>

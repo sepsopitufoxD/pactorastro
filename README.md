@@ -1,0 +1,69 @@
+# PactoRastro Scope Agent
+
+![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3)
+![tag:hackathon](https://img.shields.io/badge/hackathon-5F43F1)
+
+PactoRastro helps freelancers compare an agreed written scope with a new client request. It labels exact text matches, possible revisions based on shared words, and possible new items. It can estimate hours × a user-provided rate and, on request, fetch a dated currency reference rate. The person reviews every result; the agent does not decide whether work is contractual or billable.
+
+The primary workflow is an ASI:One conversation over the Agent Chat Protocol (ACP). The public site is a separate local-first prototype for reviewers: https://pactorastro.ardent-kid-9099.chatgpt.site
+
+Agentverse public profile: https://agentverse.ai/agents/details/agent1q297a4fxscs4ssmpw24zwj0nsfjlqvpwqnmhljs7dd99u3tndlrcgmldvlp/profile. Project avatar: `assets/pactorastro-avatar.png`.
+
+## Try it in ASI:One
+
+Send both blocks in one message, with one deliverable per line:
+
+```text
+AGREED SCOPE:
+- Design a landing page
+- Add a contact form
+- Include two revision rounds
+
+NEW REQUEST:
+- Add an English version
+- Change the contact form
+
+HOURS: 4
+RATE: 25 USD/h
+QUOTE IN: COP
+```
+
+Spanish headers are also accepted (`ALCANCE ACORDADO`, `SOLICITUD NUEVA`, `HORAS`, `TARIFA`, `COTIZAR EN`). Include a Spanish header or marker to receive Spanish output; ties default to English. Hours, rate, and target currency are optional.
+
+## What it does
+
+- Normalizes case, accents, and punctuation before checking exact line matches.
+- Suggests a possible revision only when at least two content words overlap and the Jaccard score is at least 0.45.
+- Lists unmatched requests as possible new items for human review.
+- Calculates estimates with decimal arithmetic and rejects non-positive hours or rates.
+- Optionally fetches a public Frankfurter reference rate. It sends only the three-letter currency pair, never the scope text or amount, and displays the rate date and a fee warning.
+- Drafts a neutral client note that asks both parties to confirm scope, time, price, and date before work starts.
+
+The comparison is deterministic, not a generative-AI classification. It cannot understand synonyms or contract context. Shared vocabulary is a review hint, not a legal or pricing conclusion.
+
+## Run locally
+
+Use Python 3.10 or later and a virtual environment. Install `requirements.txt`, then provide `AGENT_SEED` through a secure secrets manager before running `python agent.py`. Keep the seed out of source control, chat, shell history, and plain-text files. `AGENT_PORT` and `AGENT_ENDPOINT` may be configured for the local runtime when needed.
+
+## Deploy as an Agentverse Hosted Agent
+
+Use `hosted_agent.py` in the Agentverse Hosted Code Editor (Build tab). Agentverse manages the hosted identity and runtime; do not paste a seed or overwrite the hosted agent's identity. The editor supports the `uagents` chat protocol and the `requests` package used for the optional currency lookup. Start the hosted agent from its dashboard, then complete its profile and discoverability settings.
+
+The hosted agent was deployed in Agentverse on 17 December 2026 and is currently Running. Its public profile is linked above. The generated handle is `@blank-agent-977`; the stable agent address is `agent1q297a4fxscs4ssmpw24zwj0nsfjlqvpwqnmhljs7dd99u3tndlrcgmldvlp`. No seed or private key is included in this repository.
+
+## Privacy and limits
+
+The agent code does not persist incoming scope text or write it to logs. Agentverse and ASI:One process conversations under their own terms and retention policies, so do not paste credentials, bank details, or confidential client information. A currency lookup transmits only the currency pair to Frankfurter. Exchange rates are references, not payment quotes.
+
+This is an operational writing aid, not legal, tax, or financial advice. Confirm the original agreement, context, amount, and dates with the client.
+
+## Submission status
+
+As of 17 December 2026, the public prototype is live and the hosted Agentverse agent is Running. The Merry Shipmas feedback panel confirms 2/2 reviews given, 2/2 received, and 1/1 linked improvement. The source repository is public at [github.com/sepsopitufoxD/pactorastro](https://github.com/sepsopitufoxD/pactorastro). The final event entry and required 3–5 minute ASI:One demo video have not been submitted. Project progress does not confirm a prize or revenue.
+
+See `ASI-ONE-DEMO-SCRIPT.md` for the required sponsor walkthrough. No demo video has been recorded yet.
+
+### Demo snapshot — 17 December 2026, 16:38 COT
+
+The public agent answered in ASI:One through ACP. In a Spanish scope-change example it identified Google Calendar booking integration as a new item, calculated 3 × US$35 = US$105, and drafted a client note. This is a demonstration, not revenue. At this snapshot the Agentverse dashboard showed Running, one interaction, and 72% setup completion; the custom avatar and ten-interaction ranking steps remained incomplete. The feedback loop is now complete. The final event entry and 3–5 minute Fetch.ai demo video remain outstanding. See `ASI-ONE-DEMO-RESULT.md` for the observed interaction.
+

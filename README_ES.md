@@ -59,3 +59,11 @@ Es una ayuda operativa de redacción, no asesoría legal, fiscal ni financiera. 
 
 A 17 de diciembre de 2026, el prototipo público está publicado y el agente alojado en Agentverse está Running. El panel de Merry Shipmas confirma 2/2 reseñas dadas, 2/2 recibidas y 1/1 mejora vinculada. El código fuente está en el [repositorio público de GitHub](https://github.com/sepsopitufoxD/pactorastro). La candidatura oficial aún no se ha enviado y falta grabar el video obligatorio de ASI:One de 3–5 minutos. Este avance no confirma premios ni ingresos.
 
+
+## Trabajo previo, herramientas, licencias y uso de IA
+
+- **Trabajo previo:** Las versiones 1–3 de PactoRastro se crearon durante Merry Shipmas 2026. La v3 incorpora comentarios de testers e instrucciones de publicación y ejecución en este repositorio. Los ejemplos usan alcances y tarifas ficticios. No se incluyen datos de clientes.
+- **Herramientas de desarrollo:** Python 3.10 o posterior, GitHub, GitHub Actions/Pages, ChatGPT Sites, Agentverse Hosted Agents, Agent Chat Protocol (ACP), ASI:One y la API de tasas de referencia de Frankfurter.
+- **Dependencias directas del runtime:** [`uagents`](https://github.com/fetchai/uAgents) usa la licencia Apache-2.0. [`requests`](https://github.com/psf/requests) usa Apache-2.0. Ambas aparecen en `requirements.txt`. La biblioteca estándar de Python se rige por la [Python Software Foundation License](https://docs.python.org/3/license.html). Las dependencias se instalan mediante pip y no se incluyen copiadas en este repositorio.
+- **Herramientas de IA:** OpenAI Codex (GPT-6 Luna) ayudó con el código, la depuración, la documentación bilingüe y el texto del producto. ASI:One es la interfaz conversacional del agente alojado. La comparación de alcances y los cálculos son lógica determinista de Python. Este repositorio no entrena un modelo ni usa un modelo generativo para clasificar cambios de alcance.
+- **Licencia del proyecto:** Este repositorio no incluye un archivo `LICENSE` independiente. La persona propietaria conserva los derechos del proyecto. Las licencias indicadas siguen aplicándose a sus respectivos paquetes.

@@ -67,3 +67,6 @@ A 17 de diciembre de 2026, el prototipo público está publicado y el agente alo
 - **Dependencias directas del runtime:** [`uagents`](https://github.com/fetchai/uAgents) usa la licencia Apache-2.0. [`requests`](https://github.com/psf/requests) usa Apache-2.0. Ambas aparecen en `requirements.txt`. La biblioteca estándar de Python se rige por la [Python Software Foundation License](https://docs.python.org/3/license.html). Las dependencias se instalan mediante pip y no se incluyen copiadas en este repositorio.
 - **Herramientas de IA:** OpenAI Codex (GPT-6 Luna) ayudó con el código, la depuración, la documentación bilingüe y el texto del producto. ASI:One es la interfaz conversacional del agente alojado. La comparación de alcances y los cálculos son lógica determinista de Python. Este repositorio no entrena un modelo ni usa un modelo generativo para clasificar cambios de alcance.
 - **Licencia del proyecto:** Este repositorio no incluye un archivo `LICENSE` independiente. La persona propietaria conserva los derechos del proyecto. Las licencias indicadas siguen aplicándose a sus respectivos paquetes.
+
+
+Plantillas gratuitas de cambios y respuesta al cliente: https://project83781.websitepublisher.ai/free-templates.html

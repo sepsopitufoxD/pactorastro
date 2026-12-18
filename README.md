@@ -67,3 +67,11 @@ See `ASI-ONE-DEMO-SCRIPT.md` for the required sponsor walkthrough. No demo video
 
 The public agent answered in ASI:One through ACP. In a Spanish scope-change example it identified Google Calendar booking integration as a new item, calculated 3 × US$35 = US$105, and drafted a client note. This is a demonstration, not revenue. At this snapshot the Agentverse dashboard showed Running, one interaction, and 72% setup completion; the custom avatar and ten-interaction ranking steps remained incomplete. The feedback loop is now complete. The final event entry and 3–5 minute Fetch.ai demo video remain outstanding. See `ASI-ONE-DEMO-RESULT.md` for the observed interaction.
 
+
+## Prior work, tools, licenses, and AI use
+
+- **Prior work:** PactoRastro versions 1–3 were created during Merry Shipmas 2026. Version 3 incorporates tester feedback and the public source and deployment instructions in this repository. The demo examples use fictional scopes and rates. No client records are included.
+- **Development tools:** Python 3.10+, GitHub, GitHub Actions/Pages, ChatGPT Sites, Agentverse Hosted Agents, Agent Chat Protocol (ACP), ASI:One, and the Frankfurter reference-rate API.
+- **Direct runtime dependencies:** [`uagents`](https://github.com/fetchai/uAgents) is licensed under Apache-2.0. [`requests`](https://github.com/psf/requests) is licensed under Apache-2.0. Both are listed in `requirements.txt`. Python's standard library is covered by the [Python Software Foundation License](https://docs.python.org/3/license.html). Dependencies are installed through pip and are not vendored in this repository.
+- **AI tools:** OpenAI Codex (GPT-6 Luna) assisted with code, debugging, bilingual documentation, and product copy. ASI:One provides the conversational surface for the hosted agent. The scope comparison and estimate calculations are deterministic Python logic. This repository does not train a model or use a generative model to classify scope changes.
+- **Project license:** This repository has no separate `LICENSE` file. The project owner retains the project rights. The dependency licenses above remain applicable to their respective packages.

@@ -75,3 +75,10 @@ The public agent answered in ASI:One through ACP. In a Spanish scope-change exam
 - **Direct runtime dependencies:** [`uagents`](https://github.com/fetchai/uAgents) is licensed under Apache-2.0. [`requests`](https://github.com/psf/requests) is licensed under Apache-2.0. Both are listed in `requirements.txt`. Python's standard library is covered by the [Python Software Foundation License](https://docs.python.org/3/license.html). Dependencies are installed through pip and are not vendored in this repository.
 - **AI tools:** OpenAI Codex (GPT-6 Luna) assisted with code, debugging, bilingual documentation, and product copy. ASI:One provides the conversational surface for the hosted agent. The scope comparison and estimate calculations are deterministic Python logic. This repository does not train a model or use a generative model to classify scope changes.
 - **Project license:** This repository has no separate `LICENSE` file. The project owner retains the project rights. The dependency licenses above remain applicable to their respective packages.
+
+
+## Pilot inquiries / Consultas piloto
+
+Freelancers can [request a scope review](https://project83781.websitepublisher.ai/index.html#interest) in English or Spanish. The form records interest only and does not accept payments. Please do not include confidential client information.
+
+Los profesionales independientes pueden [solicitar una revisión de alcance](https://project83781.websitepublisher.ai/index.html#interest) en español o inglés. El formulario registra interés y no acepta pagos. No incluyas información confidencial de clientes.

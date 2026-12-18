@@ -21,6 +21,7 @@ AGREED SCOPE:
 - Include two revision rounds
 
 NEW REQUEST:
+- Include two revision rounds
 - Build an English version
 - Change the contact form
 - Add an analytics dashboard

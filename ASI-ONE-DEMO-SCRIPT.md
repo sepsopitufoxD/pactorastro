@@ -65,3 +65,54 @@ COTIZAR EN: COP
 - Show the agent's response in ASI:One, not a mockup or the separate browser prototype.
 - Do not imply that a currency reference is a guaranteed quote or that the agent gives legal advice.
 - Save the final video beside this repository as `demo.mp4` and add its public link to the final submission after review.
+
+
+## Narración en español
+
+**0:00–0:30 — El problema**  
+«PactoRastro ayuda a freelancers a revisar si una solicitud nueva de un cliente cambia el alcance que ya habían acordado por escrito. Señala coincidencias exactas, posibles revisiones y posibles añadidos. La persona decide qué hacer.»
+
+**0:30–1:00 — Iniciar la revisión**  
+Envía este ejemplo ficticio en un solo mensaje de ASI:One:
+
+AGREED SCOPE:
+- Build a landing page
+- Add a contact form
+- Include two revision rounds
+
+NEW REQUEST:
+- Include two revision rounds
+- Build an English version
+- Change the contact form
+- Add an analytics dashboard
+
+HOURS: 4
+RATE: 25 USD/h
+QUOTE IN: COP
+
+**1:00–2:15 — Leer el resultado**  
+Señala la coincidencia exacta, la posible revisión del formulario y los dos posibles añadidos. Explica que las palabras compartidas solo sirven como pista para revisar. Muestra que la estimación usa las horas y la tarifa escritas por quien consulta. Si aparece la conversión fechada de Frankfurter, aclara que es una referencia y no un precio de pago; el agente solo envía el par de monedas. Si la consulta falla, sigue disponible el cálculo en USD.
+
+**2:15–2:50 — Preparar la conversación con el cliente**  
+Muestra el borrador neutral y explica que propone confirmar el trabajo extra, el tiempo, el precio y la fecha antes de empezar. No lo presentes como contrato ni como decisión jurídica.
+
+**2:50–3:35 — Entrada en español**  
+Envía un ejemplo breve en español. Señala que la respuesta usa el idioma indicado:
+
+ALCANCE ACORDADO:
+- Diseñar una página de inicio
+- Añadir un formulario de contacto
+
+SOLICITUD NUEVA:
+- Añadir una versión en inglés
+- Cambiar el formulario de contacto
+
+HORAS: 4
+TARIFA: 25 USD/h
+COTIZAR EN: COP
+
+**3:35–4:15 — Privacidad y límites**  
+«El código del agente no guarda la solicitud en una base de datos aparte ni incluye su texto en los registros propios de la aplicación. ASI:One y Agentverse procesan la conversación según sus propios términos. Usa ejemplos ficticios o elimina datos identificables y evita compartir información confidencial de clientes. La comparación es determinista, no entiende sinónimos y no interpreta obligaciones contractuales. Confirma el alcance original con el cliente.»
+
+**Subtítulos en inglés**  
+La sección anterior “English narration and prompt” sirve como traducción para subtítulos. Conserva los límites del agente y no afirmes que es asesoría legal ni que la conversión garantiza una cotización.

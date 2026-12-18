@@ -82,3 +82,6 @@ The public agent answered in ASI:One through ACP. In a Spanish scope-change exam
 Freelancers can [request a scope review](https://project83781.websitepublisher.ai/index.html#interest) in English or Spanish. The form records interest only and does not accept payments. Please do not include confidential client information.
 
 Los profesionales independientes pueden [solicitar una revisión de alcance](https://project83781.websitepublisher.ai/index.html#interest) en español o inglés. El formulario registra interés y no acepta pagos. No incluyas información confidencial de clientes.
+
+
+Free bilingual change-log and client-response templates:  https://project83781.websitepublisher.ai/free-templates.html

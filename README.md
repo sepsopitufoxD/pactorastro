@@ -59,13 +59,13 @@ This is an operational writing aid, not legal, tax, or financial advice. Confirm
 
 ## Submission status
 
-As of 17 December 2026, the public prototype is live and the hosted Agentverse agent is Running. The Merry Shipmas feedback panel confirms 2/2 reviews given, 2/2 received, and 1/1 linked improvement. The source repository is public at [github.com/sepsopitufoxD/pactorastro](https://github.com/sepsopitufoxD/pactorastro). The final event entry and required 3–5 minute ASI:One demo video have not been submitted. Project progress does not confirm a prize or revenue.
+As of 17 December 2026, the public prototype is live, and the hosted Agentverse agent is Running. The Merry Shipmas final entry was submitted with v3 on 17 December 2026 at 19:47 COT under receipt `PACTORASTRO-SCOPE-AGENT-R1`. The submitted link is the public prototype. The source repository and public Agentverse profile are linked above. No demo video was attached. The 3–5 minute ASI:One walkthrough for the Fetch.ai sponsor prize has not been recorded or submitted. No prize or revenue is confirmed.
 
-See `ASI-ONE-DEMO-SCRIPT.md` for the required sponsor walkthrough. No demo video has been recorded yet.
+See `ASI-ONE-DEMO-SCRIPT.md` for the requested sponsor walkthrough.
 
 ### Demo snapshot — 17 December 2026, 16:38 COT
 
-The public agent answered in ASI:One through ACP. In a Spanish scope-change example it identified Google Calendar booking integration as a new item, calculated 3 × US$35 = US$105, and drafted a client note. This is a demonstration, not revenue. At this snapshot the Agentverse dashboard showed Running, one interaction, and 72% setup completion; the custom avatar and ten-interaction ranking steps remained incomplete. The feedback loop is now complete. The final event entry and 3–5 minute Fetch.ai demo video remain outstanding. See `ASI-ONE-DEMO-RESULT.md` for the observed interaction.
+The public agent answered in ASI:One through ACP. In a Spanish scope-change example it identified Google Calendar booking integration as a new item, calculated 3 × US$35 = US$105, and drafted a client note. This is a demonstration, not revenue. At this snapshot the Agentverse dashboard showed Running, one interaction, and 72% setup completion; the custom avatar and ten-interaction ranking steps remained incomplete. The feedback loop was completed later that evening. The Merry Shipmas v3 entry was submitted at 19:47 COT without a demo video, under receipt `PACTORASTRO-SCOPE-AGENT-R1`. The Fetch.ai sponsor-track video remains outstanding. See `ASI-ONE-DEMO-RESULT.md` for the observed interaction.
 
 
 ## Prior work, tools, licenses, and AI use
